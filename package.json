@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "verify": "node --test"
+    "test": "node --test orchestrator.test.mjs conformance.test.mjs",
+    "verify": "node --test orchestrator.test.mjs conformance.test.mjs"
   }
 }
