@@ -1,0 +1,41 @@
+# オーケストレータの検査。提供側（MONAI プラグイン）の「宣言した版」と「最新」の両方に、契約の適合テストを当てる。
+# 公開リポジトリの標準ランナー（無料）。提供側が無いまま黙って合格にしない（GRAPHY_REQUIRE_PROVIDER=1）。
+name: ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 3 * * 1"   # 週 1 回、提供側の最新に当てる（提供側が壊した契約を早く知る）
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # declared = engines.plugins の下限（0.3.0）を満たす最初の版（タグ v0.3.0 が出たらタグに置き換える）
+        provider: [{ name: declared, ref: "9c6e07b1566e8d019c1e8d415930c37797c50558" }, { name: latest, ref: main }]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: tatsunidas/graphy-next-plugin-monai
+          ref: ${{ matrix.provider.ref }}
+          path: provider-monai
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test (provider ${{ matrix.provider.name }})
+        env:
+          GRAPHY_MONAI_DIR: ${{ github.workspace }}/provider-monai
+          GRAPHY_REQUIRE_PROVIDER: "1"
+        run: npm run verify
