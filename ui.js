@@ -244,7 +244,7 @@ export async function activate(host) {
   const envBtn = el("button", { textContent: "計算機の環境を確認（画像は送りません）", testid: "orch-env-check" });
   root.append(
     el("div", { style: "font-weight: 600" }, "AI モデルを持つプラグイン（提供側）"),
-    el("div", { style: "font-size: 11px; color: #52606d" }, NOTE),
+    el("div", { style: "font-size: 11px; color: #9aa5b1" }, NOTE),
     el("div", { style: "display: flex; gap: 8px" }, refresh, envBtn),
     status, table, envBox,
   );
@@ -268,7 +268,7 @@ export async function activate(host) {
     const usable = rows.filter((r) => r.ok).length;
     say(`提供側 ${rows.length} 件（使える ${usable} 件）`, usable ? "ok" : "error");
     for (const r of rows) {
-      table.append(el("div", { testid: `orch-row-${r.id}`, style: `display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px solid #e4e7eb; ${r.ok ? "" : "color: #b42318"}` },
+      table.append(el("div", { testid: `orch-row-${r.id}`, style: `display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px solid #3e4c59; ${r.ok ? "" : "color: #ff8a80"}` },
         el("span", { style: "min-width: 170px; font-weight: 600" }, `${r.name} ${r.version}`),
         el("span", { style: "min-width: 220px" }, `${r.capability} ${r.contract}`),
         el("span", { testid: `orch-compat-${r.id}` }, r.ok ? "互換（○）" : `使えません（×）: ${r.reason}`)));
@@ -283,11 +283,11 @@ export async function activate(host) {
     say("環境の確認が終わりました", "ok");
     for (const p of r.providers) {
       const lines = [el("div", { style: "font-weight: 600" }, `${p.pluginId} ${p.pluginVersion}`)];
-      if (!p.ok) lines.push(el("div", { style: "color: #b42318" }, `確認できませんでした（${p.error}）。取り消した／計算機が未設定のときは、もう一度押してください`));
+      if (!p.ok) lines.push(el("div", { style: "color: #ff8a80" }, `確認できませんでした（${p.error}）。取り消した／計算機が未設定のときは、もう一度押してください`));
       else if (p.ready) lines.push(el("div", {}, "揃っています"));
       else {
-        lines.push(el("div", { style: "color: #b42318" }, `不足: ${p.missing.join(", ")}`));
-        if (p.installCommand) lines.push(el("pre", { testid: `orch-install-${p.pluginId}`, style: "margin: 0; padding: 6px; background: #f0f4f8; user-select: all" }, p.installCommand));
+        lines.push(el("div", { style: "color: #ff8a80" }, `不足: ${p.missing.join(", ")}`));
+        if (p.installCommand) lines.push(el("pre", { testid: `orch-install-${p.pluginId}`, style: "margin: 0; padding: 6px; background: #243b53; color: #f0f4f8; user-select: all" }, p.installCommand));
         lines.push(el("div", { style: "font-size: 11px" }, "上のコマンドを計算機で実行してから、もう一度確認してください（環境は自動では書き換えません）"));
       }
       envBox.append(el("div", { testid: `orch-envrow-${p.pluginId}` }, ...lines));
