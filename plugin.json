@@ -1,12 +1,69 @@
 {
-  "id": "my-plugin",
-  "name": "My Plugin",
+  "id": "vis-ai-orchestrator",
+  "name": "AI Orchestrator",
   "version": "0.1.0",
-  "engines": { "graphy": ">=0.1.0", "os": ["win32", "darwin", "linux"] },
-  "description": "A GRAPHY-Next plugin created from the template.",
-  "author": "Your Name",
-  "homepage": "https://github.com/OWNER/REPO",
+  "engines": {
+    "graphy": ">=0.9.0",
+    "os": ["win32", "darwin", "linux"],
+    "plugins": { "vis-monai": ">=0.3.0 <1.0.0" }
+  },
+  "description": "Binds AI-model plugins (MONAI, ...) by capability name so that analysis plugins ask for \"lung lobes\" without knowing which plugin or model answers. Research use only.",
+  "author": "Visionary Imaging Services, Inc.",
+  "homepage": "https://github.com/tatsunidas/graphy-next-plugin-ai-orchestrator",
   "license": "MIT",
-  "contributes": ["viewer2d.menu", "mainscreen.menu"],
+  "category": "ai",
+  "contributes": ["viewer2d.menu.analysis"],
+  "permissions": ["plugin-call", "ai-tools"],
+  "requires": {
+    "segmentation.organs": ">=1.0 <2.0",
+    "segmentation.organs.probe": ">=1.0 <2.0"
+  },
+  "callableBy": ["vis-lung-density"],
+  "services": [
+    {
+      "name": "run_capability",
+      "capability": "orchestrator.run",
+      "contract": "1.0",
+      "description": "Run a named capability (e.g. segmentation.lung-lobes) on the displayed series through the best compatible provider plugin. Returns a validated summary and the provenance (plugin, version, model). The label volume itself is shown by the provider. Never falls back to another provider silently.",
+      "effect": "write",
+      "timeoutSec": 3600,
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "capability": { "type": "string", "enum": ["segmentation.lung-lobes", "segmentation.organs"], "description": "Capability name." },
+          "organs": { "type": "string", "maxLength": 200, "description": "Only for segmentation.organs: organ names separated by commas." },
+          "provider": { "type": "string", "maxLength": 64, "description": "Optional provider plugin id. Chosen by priority when omitted." }
+        },
+        "required": ["capability"]
+      }
+    },
+    {
+      "name": "list_capabilities",
+      "capability": "orchestrator.list",
+      "contract": "1.0",
+      "description": "List the capabilities this orchestrator offers and the provider plugins that can answer them now, with versions, contracts and compatibility. Read only.",
+      "effect": "write",
+      "timeoutSec": 60,
+      "parameters": { "type": "object", "properties": {}, "required": [] }
+    },
+    {
+      "name": "check_environment",
+      "capability": "orchestrator.environment",
+      "contract": "1.0",
+      "description": "Check the compute environment of every compatible provider without sending any image. Returns the missing packages and the install command (the environment is never changed).",
+      "effect": "write",
+      "timeoutSec": 900,
+      "parameters": { "type": "object", "properties": {}, "required": [] }
+    }
+  ],
+  "aiTools": [
+    {
+      "name": "ai_capabilities",
+      "description": "List the AI capabilities and the provider plugins (version, contract, compatibility) that can answer them. No image is read or sent. It touches the plugin-call host API, which the host classifies as write.",
+      "effect": "write",
+      "timeoutSec": 60,
+      "parameters": { "type": "object", "properties": {}, "required": [] }
+    }
+  ],
   "ui": "ui.js"
 }

@@ -1,0 +1,9 @@
+{
+  "name": "graphy-next-plugin-ai-orchestrator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test orchestrator.test.mjs conformance.test.mjs",
+    "verify": "node --test orchestrator.test.mjs conformance.test.mjs"
+  }
+}
