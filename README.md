@@ -48,4 +48,4 @@ GRAPHY_MONAI_DIR=<MONAI プラグインのチェックアウト> GRAPHY_REQUIRE_
 
 ## ライセンス
 
-MIT（`LICENSE`）。
+GNU Affero General Public License v3.0 以降（AGPL-3.0-or-later。GRAPHY-Next 本体と同じ。`LICENSE`）。著作権は Visionary Imaging Services, Inc.。
