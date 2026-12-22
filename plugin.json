@@ -3,7 +3,7 @@
   "name": "AI Orchestrator",
   "version": "0.1.0",
   "engines": {
-    "graphy": ">=0.9.0",
+    "graphy": ">=0.10.0",
     "os": ["win32", "darwin", "linux"],
     "plugins": { "vis-monai": ">=0.3.0 <1.0.0" }
   },
