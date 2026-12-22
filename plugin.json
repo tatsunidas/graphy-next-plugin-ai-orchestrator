@@ -10,7 +10,7 @@
   "description": "Binds AI-model plugins (MONAI, ...) by capability name so that analysis plugins ask for \"lung lobes\" without knowing which plugin or model answers. Research use only.",
   "author": "Visionary Imaging Services, Inc.",
   "homepage": "https://github.com/tatsunidas/graphy-next-plugin-ai-orchestrator",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "category": "ai",
   "contributes": ["viewer2d.menu.analysis"],
   "permissions": ["plugin-call", "ai-tools"],
